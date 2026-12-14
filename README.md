@@ -1,10 +1,32 @@
 # Ant Simulation
 
-Ants forage from a nest using pheromone trails. They leave the nest and search. When they see food they fetch it and carry it home, laying pheromone on both legs. Other ants follow that pheromone outward to the food. Every 150 units of food delivered, the nest makes a new ant.
+**Ant-colony foraging with pheromone trails in C++17: ants search, recruit each other to food and grow the colony, and the trails deliver 38 % more food than a random walk.**
 
-![colony](docs/ants.gif)
+[![CI](https://github.com/fekoester/Ant-Simulation/actions/workflows/ci.yml/badge.svg)](https://github.com/fekoester/Ant-Simulation/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)
+![SFML](https://img.shields.io/badge/viewer-SFML%202%20%7C%203-8CC445.svg)
 
-*Seed 4, 4000 steps. Purple is pheromone (log scale), red is food, black is the nest. Ants are white when searching, yellow when heading to food, orange when carrying food home.*
+<p align="center">
+  <img src="docs/ants.gif" width="480" alt="Ants foraging around a central nest, with purple pheromone trails leading to red food piles">
+</p>
+<p align="center"><em>Seed 4, 4000 steps. Purple is pheromone (log scale), red is food, black is the nest. Ants are white when searching, yellow when heading to food, orange when carrying food home.</em></p>
+
+Ants leave the nest and search. When they see food they fetch it and carry it home, laying pheromone on both legs. Other ants follow that pheromone outward to the food. Every 150 units of food delivered, the nest makes a new ant.
+
+**Highlights**
+- A single pheromone type does the job of the usual "home" and "food" pair: deposits grow with distance from the nest, so following the gradient leads to the food.
+- A controlled experiment: the same colonies with pheromone following on and off, 5 seeds (see [Do the trails help?](#do-the-trails-help)).
+- Deterministic per seed; SFML viewer with zoom and pan, or headless runs with CSV stats and frame dumps.
+- Tested with doctest under ASan and UBSan in CI.
+
+## Quick start
+
+```bash
+sudo apt install libsfml-dev doctest-dev     # Debian / Ubuntu
+make
+./ants --seed 4                              # viewer; press P to switch pheromone following off
+```
 
 ## Build and run
 
@@ -132,3 +154,14 @@ tests/          doctest suite
 tools/          experiment.sh, plot_foraging.py, render_gif.py
 results/        CSVs of the experiment above
 ```
+
+## Related projects
+
+- [World-Simulation](https://github.com/fekoester/World-Simulation): neural-network organisms evolving on a Perlin-noise island.
+- [PPS](https://github.com/fekoester/PPS): the Primordial Particle System, where cell-like structures emerge from one motion law.
+- [NEAT-Implementation](https://github.com/fekoester/NEAT-Implementation): NeuroEvolution of Augmenting Topologies in C++17.
+- [PWG](https://github.com/fekoester/PWG): Dwarf-Fortress-like procedural world generation.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).
